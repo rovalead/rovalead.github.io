@@ -120,6 +120,20 @@ export interface MockDatabase {
 
 const STORAGE_KEY = 'rowalead_mock_db_v2';
 
+function createSeedExh1Purchase(): PackagePurchase {
+  return {
+    id: 'pur-exh-1',
+    exhibitorId: 'exh-1',
+    packageId: 'pack-100',
+    leadsCount: 100,
+    amount: 450000,
+    status: 'success',
+    date: new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString(),
+    gateway: 'زرین‌پال',
+    referenceCode: 'ZP-88492001',
+  };
+}
+
 function createSeedFinanceUser(): User {
   return {
     id: 'user-finance-1',
@@ -840,6 +854,7 @@ function createInitialSeed(): MockDatabase {
 
   // Purchases
   const purchases: PackagePurchase[] = [
+    createSeedExh1Purchase(),
     {
       id: 'pur-1',
       exhibitorId: 'exh-2',
@@ -1273,6 +1288,11 @@ export function getDb(): MockDatabase {
       // نقش مالی (اسپک ۰۱۷): یک کاربر مالی نمونه برای دیتابیس‌های قدیمی
       if (parsed.users && !parsed.users.some((u) => u.roles.includes('finance'))) {
         parsed.users.push(createSeedFinanceUser());
+        changed = true;
+      }
+      // حساب نمونه exh-1 پرو است (دیتابیس‌های کش‌شده)
+      if (parsed.purchases && !parsed.purchases.some((p) => p.id === 'pur-exh-1')) {
+        parsed.purchases.push(createSeedExh1Purchase());
         changed = true;
       }
       // اطمینان از فعال‌بودن دوره آزمایشی ۳ روزه برای غرفه‌دار نمونه تست (exh-4) در دیتابیس‌های کش‌شده

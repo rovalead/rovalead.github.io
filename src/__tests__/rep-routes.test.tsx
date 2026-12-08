@@ -3,7 +3,7 @@ import '@testing-library/jest-dom';
 import { render, screen, waitFor } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { resetDb, getDb } from '../mock/db';
+import { resetDb, getDb, saveDb } from '../mock/db';
 import { saveSession } from '../mock/api/auth';
 import { describe, it, expect, beforeEach, beforeAll } from 'vitest';
 
@@ -69,6 +69,10 @@ describe('Rep Role Pages Tests', () => {
   });
 
   it('renders ExhibitorDashboardPage for rep without error', async () => {
+    // حساب غیرپرو: خرید نمونه ناموفق می‌شود تا قفل داشبورد تست شود
+    const db = getDb();
+    db.purchases.filter((p) => p.exhibitorId === 'exh-1').forEach((p) => (p.status = 'failed'));
+    saveDb(db);
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
       <QueryClientProvider client={queryClient}>

@@ -948,7 +948,7 @@ function createInitialSeed(): MockDatabase {
       id: 'pur-1',
       exhibitorId: 'exh-2',
       packageId: 'pack-100',
-      leadsCount: 100,
+      leadsCount: 450, // نمایشی: سقف سهمیه مهدی = ۵۰ رایگان + ۴۵۰ = ۵۰۰
       amount: 450000,
       status: 'success',
       date: past3Days,
@@ -1391,6 +1391,12 @@ export function getDb(): MockDatabase {
       }
       if (parsed.leads && assignSeedExh2Collectors(parsed.leads)) changed = true;
       if (parsed.leads && diversifySeedNotes(parsed.leads)) changed = true;
+      // سقف سهمیه مهدی (exh-2) در دیتابیس‌های کش‌شده
+      const exh2Purchase = parsed.purchases?.find((p) => p.id === 'pur-1' && p.leadsCount === 100);
+      if (exh2Purchase) {
+        exh2Purchase.leadsCount = 450;
+        changed = true;
+      }
       // اطمینان از فعال‌بودن دوره آزمایشی ۳ روزه برای غرفه‌دار نمونه تست (exh-4) در دیتابیس‌های کش‌شده
       const trialExhibitor = parsed.users?.find((u) => u.id === 'exh-4');
       if (trialExhibitor) {

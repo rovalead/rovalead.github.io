@@ -128,19 +128,16 @@ function createSeedExh2SpaceLeads(users: User[]): Lead[] {
     { key: 'booth17', count: 18, place: { boothId: 'booth-17', eventId: 'event-tehran-elecomp' }, title: 'نمایشگاه الکامپ تهران' },
     { key: 'ws3', count: 12, place: { workspaceId: 'ws-3' }, title: 'انبار و دفتر اصفهان' },
   ];
-  const rep = users.find((u) => u.id === 'rep-4');
-
   return spaces.flatMap((space) =>
     Array.from({ length: space.count }, (_, i) => {
       const part = users.find((u) => u.id === `part-${i + 1}`) || users[5];
       const date = new Date(Date.now() - (i + 1) * 5 * 3600 * 1000).toISOString();
-      const repName = rep?.name || 'سحر';
       return {
         id: `lead-${space.key}-${i + 1}`,
         participantUserId: part.id,
         ownerExhibitorId: 'exh-2',
-        collectedByUserId: rep?.id || 'rep-4',
-        collectedByName: repName,
+        collectedByUserId: 'user-rep-4',
+        collectedByName: 'سحر اکبری',
         ...space.place,
         leadName: `${part.name} ${part.family || ''}`.trim(),
         leadPhone: part.phone,
@@ -151,12 +148,33 @@ function createSeedExh2SpaceLeads(users: User[]): Lead[] {
         followupStatusUpdatedAt: date,
         notes: 'درخواست کاتالوگ و تماس بعدی',
         createdAt: date,
-        scanHistory: [{ date, eventOrWorkspaceTitle: space.title, repName }],
+        scanHistory: [{ date, eventOrWorkspaceTitle: space.title, repName: 'سحر اکبری' }],
         isDuplicate: false,
         isLocked: false,
       };
     })
   );
+}
+
+/** ثبت‌کننده لیدهای نمونه exh-2 بین چند نفر پخش می‌شود */
+function assignSeedExh2Collectors(leads: Lead[]): boolean {
+  const collectors = [
+    { id: 'user-rep-4', name: 'سحر اکبری' },
+    { id: 'user-rep-5', name: 'نوید فرجی' },
+    { id: 'exh-2', name: 'مهدی کریمی (صاحب غرفه)' },
+  ];
+  let changed = false;
+  leads
+    .filter((l) => l.ownerExhibitorId === 'exh-2' && /^lead-((booth17|ws3)-\d+|\d{1,3})$/.test(l.id))
+    .forEach((l, i) => {
+      const who = collectors[(i * 2 + Math.floor(i / 4)) % collectors.length];
+      if (l.collectedByName === who.name) return;
+      l.collectedByUserId = who.id;
+      l.collectedByName = who.name;
+      l.scanHistory.forEach((h) => (h.repName = who.name));
+      changed = true;
+    });
+  return changed;
 }
 
 function createSeedExh1Purchase(): PackagePurchase {
@@ -892,6 +910,7 @@ function createInitialSeed(): MockDatabase {
   }
 
   leads.push(...createSeedExh2SpaceLeads(users));
+  assignSeedExh2Collectors(leads);
 
   // Purchases
   const purchases: PackagePurchase[] = [
@@ -1341,6 +1360,7 @@ export function getDb(): MockDatabase {
         parsed.leads.push(...createSeedExh2SpaceLeads(parsed.users));
         changed = true;
       }
+      if (parsed.leads && assignSeedExh2Collectors(parsed.leads)) changed = true;
       // اطمینان از فعال‌بودن دوره آزمایشی ۳ روزه برای غرفه‌دار نمونه تست (exh-4) در دیتابیس‌های کش‌شده
       const trialExhibitor = parsed.users?.find((u) => u.id === 'exh-4');
       if (trialExhibitor) {

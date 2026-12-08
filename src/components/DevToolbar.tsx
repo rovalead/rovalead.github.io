@@ -38,7 +38,12 @@ export const DevToolbar: React.FC = () => {
 
   const handleSwitchRole = (role: UserRole) => {
     const db = getDb();
-    const targetUser = db.users.find((u) => u.roles.includes(role));
+    const targetUser =
+      role === 'exhibitor'
+        ? db.users.find((u) => u.id === 'exh-2') || db.users.find((u) => u.roles.includes(role))
+        : role === 'rep'
+          ? db.users.find((u) => u.id === 'rep-4') || db.users.find((u) => u.roles.includes(role))
+          : db.users.find((u) => u.roles.includes(role));
 
     if (!targetUser) {
       alert(`کاربری با نقش ${role} یافت نشد.`);
@@ -60,7 +65,8 @@ export const DevToolbar: React.FC = () => {
       token: `mock-dev-token-${targetUser.id}`,
     };
     saveSession(newSession);
-    window.location.href = homePaths[role] || '/';
+    const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+    window.location.href = `${base}${homePaths[role] || '/'}`;
   };
 
   const roleLabels: Record<UserRole, string> = {

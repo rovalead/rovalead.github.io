@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.obsidian/workspace.json
+.obsidian/workspace.json.bak
+.obsidian/workspace.json.bak2
+node_modules/
+dist/
+dev-dist/
+.env
+.env.local
+.env.*.local

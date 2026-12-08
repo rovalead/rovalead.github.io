@@ -1,0 +1,199 @@
+/**
+ * IRANSansX and IRANSansXFaNum Font Definitions
+ * Loaded locally from /fonts/
+ */
+
+/* IRANSansXFaNum - Persian Digits */
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  font-style: normal;
+  font-weight: 100;
+  src: url('/fonts/IRANSansXFaNum-Thin.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  font-style: normal;
+  font-weight: 200;
+  src: url('/fonts/IRANSansXFaNum-UltraLight.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  font-style: normal;
+  font-weight: 300;
+  src: url('/fonts/IRANSansXFaNum-Light.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/fonts/IRANSansXFaNum-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  font-style: normal;
+  font-weight: 500;
+  src: url('/fonts/IRANSansXFaNum-Medium.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  font-style: normal;
+  font-weight: 600;
+  src: url('/fonts/IRANSansXFaNum-DemiBold.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/fonts/IRANSansXFaNum-Bold.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  font-style: normal;
+  font-weight: 800;
+  src: url('/fonts/IRANSansXFaNum-ExtraBold.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  font-style: normal;
+  font-weight: 850;
+  src: url('/fonts/IRANSansXFaNum-Heavy.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  font-style: normal;
+  font-weight: 900;
+  src: url('/fonts/IRANSansXFaNum-Black.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansXFaNum';
+  font-style: normal;
+  font-weight: 950;
+  src: url('/fonts/IRANSansXFaNum-ExtraBlack.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* Also map IRANSansX directly to the FaNum fonts so any usage inherits Persian numbers */
+@font-face {
+  font-family: 'IRANSansX';
+  font-style: normal;
+  font-weight: 100;
+  src: url('/fonts/IRANSansXFaNum-Thin.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansX';
+  font-style: normal;
+  font-weight: 200;
+  src: url('/fonts/IRANSansXFaNum-UltraLight.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansX';
+  font-style: normal;
+  font-weight: 300;
+  src: url('/fonts/IRANSansXFaNum-Light.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansX';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/fonts/IRANSansXFaNum-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansX';
+  font-style: normal;
+  font-weight: 500;
+  src: url('/fonts/IRANSansXFaNum-Medium.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansX';
+  font-style: normal;
+  font-weight: 600;
+  src: url('/fonts/IRANSansXFaNum-DemiBold.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansX';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/fonts/IRANSansXFaNum-Bold.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansX';
+  font-style: normal;
+  font-weight: 800;
+  src: url('/fonts/IRANSansXFaNum-ExtraBold.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansX';
+  font-style: normal;
+  font-weight: 900;
+  src: url('/fonts/IRANSansXFaNum-Black.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* Also map Vazirmatn and Vazirmatn FD to IRANSansXFaNum for full consistency */
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/fonts/IRANSansXFaNum-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/fonts/IRANSansXFaNum-Bold.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn FD';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/fonts/IRANSansXFaNum-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn FD';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/fonts/IRANSansXFaNum-Bold.ttf') format('truetype');
+  font-display: swap;
+}

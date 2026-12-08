@@ -1,0 +1,368 @@
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* TailAdmin SaaS Light Theme */
+    --background: 210 20% 98%;
+    /* #F9FAFB Gray-50 */
+    --foreground: 222 30% 16%;
+    /* #1C2434 TailAdmin Deep Slate */
+
+    --card: 0 0% 100%;
+    /* Pure White */
+    --card-foreground: 222 30% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 16%;
+
+    /* Brand Primary: Rowalead Deep Red #B91C1C */
+    --primary: 0 73.7% 41.8%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 98%;
+    --secondary-foreground: 222 30% 16%;
+
+    --muted: 214 32% 95%;
+    --muted-foreground: 215 16% 47%;
+    /* #64748B Slate-500 */
+
+    --accent: 214 32% 95%;
+    --accent-foreground: 222 30% 16%;
+
+    --destructive: 0 73.7% 41.8%;
+    /* #B91C1C Deep Red */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    /* #E2E8F0 Slate-200 */
+    --input: 214 32% 91%;
+    --ring: 0 73.7% 41.8%;
+
+    --radius: 0.75rem;
+    /* 12px */
+
+    /* TailAdmin Iconic Dark Sidebar */
+    --sidebar-background: 222 30% 16%;
+    /* #1C2434 */
+    --sidebar-foreground: 218 36% 90%;
+    /* #DEE4EE */
+    --sidebar-primary: 0 73.7% 41.8%;
+    /* #B91C1C */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 26% 22%;
+    /* #24303F */
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 213 21% 23%;
+    /* #2E3A47 */
+    --sidebar-ring: 0 73.7% 41.8%;
+
+    /* Semantic Status */
+    --success: 160 84% 39%;
+    /* #10B981 Emerald */
+    --warning: 38 92% 50%;
+    /* #F59E0B Amber */
+    --cold: 198 93% 60%;
+    /* #80CAEE Cyan */
+
+    /* TailAdmin Chart Colors */
+    --chart-1: 0 73.7% 41.8%;
+    /* #B91C1C */
+    --chart-2: 198 93% 60%;
+    /* #80CAEE */
+    --chart-3: 160 84% 39%;
+    /* #10B981 */
+    --chart-4: 38 92% 50%;
+    /* #F59E0B */
+    --chart-5: 262 83% 58%;
+    /* #8B5CF6 */
+  }
+
+  .dark {
+    color-scheme: dark;
+    /* TailAdmin SaaS Dark Theme */
+    --background: 214 26% 14%;
+    /* #1A222C */
+    --foreground: 0 0% 100%;
+    /* Pure White */
+
+    --card: 214 27% 19%;
+    /* #24303F Box Dark */
+    --card-foreground: 0 0% 100%;
+
+    --popover: 214 27% 19%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 74% 52%;
+    /* Deep Red for Dark Mode */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 213 21% 23%;
+    /* #2E3A47 */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 213 21% 23%;
+    --muted-foreground: 214 17% 65%;
+    /* #94A3B8 Slate-400 */
+
+    --accent: 213 21% 23%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 74% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 29%;
+    /* #3B4856 Crisp visible border in dark mode */
+    --input: 215 20% 29%;
+    --ring: 0 74% 52%;
+
+    --sidebar-background: 214 26% 14%;
+    /* #1A222C */
+    --sidebar-foreground: 218 36% 90%;
+    --sidebar-primary: 0 74% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 27% 19%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 213 21% 23%;
+    --sidebar-ring: 0 74% 52%;
+
+    --success: 160 84% 45%;
+    --warning: 38 92% 55%;
+    --cold: 198 93% 65%;
+
+    --chart-1: 0 74% 52%;
+    --chart-2: 198 93% 65%;
+    --chart-3: 160 84% 45%;
+    --chart-4: 38 92% 55%;
+    --chart-5: 262 83% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    font-family: 'IRANSansXFaNum', 'IRANSansX', sans-serif;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'IRANSansXFaNum', 'IRANSansX', sans-serif;
+  }
+
+  input,
+  button,
+  select,
+  textarea,
+  optgroup,
+  kbd,
+  table,
+  th,
+  td,
+  span,
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  div,
+  label {
+    font-family: 'IRANSansXFaNum', 'IRANSansX', sans-serif;
+  }
+
+  input,
+  textarea {
+    text-align: right;
+  }
+
+  /* All placeholders are right-aligned in Persian RTL */
+  input::placeholder,
+  textarea::placeholder {
+    text-align: right !important;
+    direction: rtl !important;
+  }
+
+  /* Unless explicitly centered (e.g. OTP verification) */
+  input.text-center::placeholder,
+  textarea.text-center::placeholder {
+    text-align: center !important;
+  }
+}
+
+/* Persian typography rules */
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Numbers, phone numbers and codes stay left-to-right inside Persian text. */
+.dir-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    line-height: 1.7;
+  }
+
+  table {
+    text-align: right;
+  }
+
+  th {
+    font-weight: 500;
+    text-align: right;
+  }
+
+  td {
+    text-align: right;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Clean right-alignment and text justification for all tables */
+table th {
+  text-align: right;
+}
+
+table td {
+  text-align: right;
+}
+
+table th.text-center,
+table td.text-center {
+  text-align: center;
+}
+
+.text-justify {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Recharts Tooltips Clean Styling (High contrast, readable background) */
+.recharts-default-tooltip {
+  background-color: #ffffff !important;
+  color: #1c2434 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04) !important;
+  padding: 8px 12px !important;
+  font-family: inherit !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+.dark .recharts-default-tooltip {
+  background-color: #24303f !important;
+  color: #ffffff !important;
+  border: 1px solid #3b4856 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4) !important;
+}
+
+.recharts-tooltip-item {
+  color: #1c2434 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 2px 0 !important;
+}
+
+.dark .recharts-tooltip-item {
+  color: #ffffff !important;
+}
+
+.recharts-tooltip-label {
+  color: #64748b !important;
+  font-size: 11px !important;
+  margin-bottom: 4px !important;
+  font-weight: 500 !important;
+}
+
+.dark .recharts-tooltip-label {
+  color: #94a3b8 !important;
+}
+
+.recharts-tooltip-item-name,
+.recharts-tooltip-item-separator,
+.recharts-tooltip-item-value {
+  color: #1c2434 !important;
+}
+
+.dark .recharts-tooltip-item-name,
+.dark .recharts-tooltip-item-separator,
+.dark .recharts-tooltip-item-value {
+  color: #ffffff !important;
+}
+
+/* Remove grey hover rectangle completely */
+.recharts-tooltip-cursor,
+.recharts-rectangle.recharts-tooltip-cursor,
+.recharts-bar-cursor {
+  fill: transparent !important;
+  opacity: 0 !important;
+  display: none !important;
+}
+
+/* Smooth Page Route Transition Animation */
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-transition {
+  animation: pageEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Move native calendar picker indicator to the left in date/datetime-local inputs */
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"] {
+  position: relative !important;
+  padding-left: 36px !important;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  position: absolute !important;
+  left: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* In dark mode, ensure indicator icon has good contrast */
+.dark input[type="date"]::-webkit-calendar-picker-indicator,
+.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+.dark input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+}

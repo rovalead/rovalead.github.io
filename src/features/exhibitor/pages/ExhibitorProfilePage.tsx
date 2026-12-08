@@ -22,6 +22,12 @@ export const ExhibitorProfilePage: React.FC = () => {
   const [email, setEmail] = useState(user?.email || '');
   const [isSaving, setIsSaving] = useState(false);
 
+  // در اولین ثبت‌نام فیلدها باز هستند؛ بعد از ذخیره، در «اطلاعات من» قفل می‌شوند
+  const isFirstTime = !user?.isProfileComplete;
+  const isCompanyLocked = !isFirstTime && !!user?.companyName;
+  const isCeoLocked = !isFirstTime && !!(user?.ceoName || user?.name);
+  const lockedClass = 'bg-muted/60 text-muted-foreground cursor-not-allowed pe-9';
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!companyName.trim() || !ceoName.trim()) {
@@ -75,7 +81,9 @@ export const ExhibitorProfilePage: React.FC = () => {
             <span>مشخصات غرفه‌دار و شرکت</span>
           </CardTitle>
           <CardDescription className="text-xs">
-            نام شرکت، شماره تماس و نام مدیرعامل فقط قابل مشاهده هستند و امکان ویرایش ندارند. می‌توانید آدرس اینترنتی و ایمیل شرکت را ویرایش کنید.
+            {isFirstTime
+              ? 'برای تکمیل ثبت‌نام، نام شرکت و نام مدیرعامل را وارد کنید.'
+              : 'نام شرکت، شماره تماس و نام مدیرعامل فقط قابل مشاهده هستند و امکان ویرایش ندارند. می‌توانید آدرس اینترنتی و ایمیل شرکت را ویرایش کنید.'}
           </CardDescription>
         </CardHeader>
 
@@ -83,22 +91,24 @@ export const ExhibitorProfilePage: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <Label htmlFor="exh-company">
+                <Label htmlFor="exh-company" required={!isCompanyLocked}>
                   نام شرکت
                 </Label>
                 <div className="relative">
                   <Input
                     id="exh-company"
                     value={companyName}
-                    disabled
-                    readOnly
-                    className="bg-muted/60 text-muted-foreground cursor-not-allowed pe-9"
-                    placeholder="ثبت‌نشده"
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    disabled={isCompanyLocked}
+                    required={!isCompanyLocked}
+                    className={isCompanyLocked ? lockedClass : undefined}
                   />
-                  <Lock
-                    className="h-4 w-4 text-muted-foreground/70 absolute inset-y-0 my-auto end-3 pointer-events-none"
-                    aria-hidden="true"
-                  />
+                  {isCompanyLocked && (
+                    <Lock
+                      className="h-4 w-4 text-muted-foreground/70 absolute inset-y-0 my-auto end-3 pointer-events-none"
+                      aria-hidden="true"
+                    />
+                  )}
                 </div>
               </div>
 
@@ -129,22 +139,24 @@ export const ExhibitorProfilePage: React.FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="exh-ceo">
+              <Label htmlFor="exh-ceo" required={!isCeoLocked}>
                 نام مدیرعامل
               </Label>
               <div className="relative">
                 <Input
                   id="exh-ceo"
                   value={ceoName}
-                  disabled
-                  readOnly
-                  className="bg-muted/60 text-muted-foreground cursor-not-allowed pe-9"
-                  placeholder="ثبت‌نشده"
+                  onChange={(e) => setCeoName(e.target.value)}
+                  disabled={isCeoLocked}
+                  required={!isCeoLocked}
+                  className={isCeoLocked ? lockedClass : undefined}
                 />
-                <Lock
-                  className="h-4 w-4 text-muted-foreground/70 absolute inset-y-0 my-auto end-3 pointer-events-none"
-                  aria-hidden="true"
-                />
+                {isCeoLocked && (
+                  <Lock
+                    className="h-4 w-4 text-muted-foreground/70 absolute inset-y-0 my-auto end-3 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                )}
               </div>
             </div>
 

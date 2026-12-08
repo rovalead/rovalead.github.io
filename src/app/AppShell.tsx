@@ -9,6 +9,7 @@ import { OfflineBanner } from '@/components/OfflineBanner';
 import { DevToolbar } from '@/components/DevToolbar';
 import { Button } from '@/components/ui/button';
 import { AppLogo } from '@/components/AppLogo';
+import { LeadAlertsBell } from '@/components/LeadAlertsBell';
 import {
   LayoutDashboard,
   QrCode,
@@ -469,6 +470,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
           {/* Top Header Actions */}
           <div className="flex items-center gap-3">
+            {activeRole === 'exhibitor' && session && <LeadAlertsBell exhibitorId={session.user.id} />}
+
             {/* Dark / Light Mode Switch */}
             <button
               type="button"

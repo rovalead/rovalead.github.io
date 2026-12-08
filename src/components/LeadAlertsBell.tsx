@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React from 'react';
 import { Bell, Clock } from 'lucide-react';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { getDb } from '@/mock/db';
@@ -17,13 +16,12 @@ const BADGE_LABELS = { hot: 'داغ', warm: 'گرم', cold: 'سرد' };
 
 /** زنگوله هشدار لیدهای در حال از دست رفتن مهلت (فقط غرفه‌دار) */
 export const LeadAlertsBell: React.FC<{ exhibitorId: string }> = ({ exhibitorId }) => {
-  const [open, setOpen] = useState(false);
   const leads = getDb()
     .leads.filter((l) => l.ownerExhibitorId === exhibitorId && l.followupStatus === 'none' && !l.isLocked)
     .slice(0, SAMPLE_DEADLINES.length);
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover>
       <PopoverTrigger asChild>
         <button
           type="button"
@@ -44,14 +42,10 @@ export const LeadAlertsBell: React.FC<{ exhibitorId: string }> = ({ exhibitorId 
         {leads.length === 0 ? (
           <p className="px-2 py-4 text-center text-xs text-muted-foreground">لید منتظر پیگیری نداری.</p>
         ) : (
-          <ul className="space-y-1">
+          <ul className="divide-y divide-border">
             {leads.map((lead, i) => (
               <li key={lead.id}>
-                <Link
-                  to="/leads"
-                  onClick={() => setOpen(false)}
-                  className="flex items-start gap-2.5 rounded-lg p-2 hover:bg-muted"
-                >
+                <div className="flex items-start gap-2.5 p-2">
                   <Clock
                     className={`mt-0.5 h-4 w-4 shrink-0 ${SAMPLE_DEADLINES[i].urgent ? 'text-rose-600' : 'text-amber-600'}`}
                     aria-hidden="true"
@@ -66,7 +60,7 @@ export const LeadAlertsBell: React.FC<{ exhibitorId: string }> = ({ exhibitorId 
                       {SAMPLE_DEADLINES[i].text}
                     </span>
                   </span>
-                </Link>
+                </div>
               </li>
             ))}
           </ul>

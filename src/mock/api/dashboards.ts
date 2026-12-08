@@ -233,12 +233,12 @@ export async function getExhibitorDashboard(params: {
       let inProgress = v.inProgress;
       let converted = v.converted;
       let lost = v.lost;
-      if (v.count === 0 && totalLeads > 0) {
+      if (v.count < 8 && totalLeads > 0) {
         const factor = ((idx + 2) * 5) % 15 + 10;
-        newLeads = Math.max(1, Math.round(factor * 0.35));
-        inProgress = Math.max(1, Math.round(factor * 0.40));
-        converted = Math.max(1, Math.round(factor * 0.25));
-        lost = Math.max(1, Math.round(factor * 0.12)); // فقط برای نمایش نمونه
+        newLeads += Math.max(1, Math.round(factor * 0.35));
+        inProgress += Math.max(1, Math.round(factor * 0.40));
+        converted += Math.max(1, Math.round(factor * 0.25));
+        lost += Math.max(1, Math.round(factor * 0.12)); // فقط برای نمایش نمونه
       }
       return {
         label: funnelLabels[label] || label,

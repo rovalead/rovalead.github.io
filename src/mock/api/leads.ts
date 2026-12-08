@@ -174,8 +174,12 @@ export async function captureLead(
     }
 
     if (existingLead) {
-      // DUPLICATE DETECTED: DO NOT create a new lead! Add to scan history
-      existingLead.isDuplicate = true;
+      // تکراری فقط وقتی است که قبلاً در همین نمایشگاه/فضای کاری ثبت شده باشد
+      const sameSpaceScans = existingLead.scanHistory.filter((h) => h.eventOrWorkspaceTitle === spaceTitle);
+      const isDuplicate = sameSpaceScans.length > 0;
+
+      // DO NOT create a new lead! Add to scan history
+      if (isDuplicate) existingLead.isDuplicate = true;
       existingLead.scanHistory.push({
         date: nowIso,
         eventOrWorkspaceTitle: spaceTitle,
@@ -198,9 +202,12 @@ export async function captureLead(
       }
 
       return {
-        lead: existingLead,
-        isDuplicate: true,
-        message: `این شرکت‌کننده قبلاً توسط «${existingLead.collectedByName}» ثبت شده است و تکراری علامت خورد.`,
+        // سوابق نمایشگاه‌های دیگر نمایش داده نمی‌شود
+        lead: { ...existingLead, scanHistory: sameSpaceScans },
+        isDuplicate,
+        message: isDuplicate
+          ? `این شرکت‌کننده قبلاً توسط «${sameSpaceScans[0].repName}» ثبت شده است و تکراری علامت خورد.`
+          : 'لید با موفقیت ثبت شد.',
       };
     }
 

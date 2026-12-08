@@ -280,7 +280,7 @@ export const ExhibitionUsersAdminPage: React.FC = () => {
 
                       <td className="py-3 px-3.5 text-right">
                         <div className="space-y-0.5">
-                          <Badge variant={u.status === 'active' ? 'default' : 'destructive'} className="text-xs">
+                          <Badge variant={u.status === 'active' ? 'success' : 'destructive'} className="text-xs">
                             {u.status === 'active' ? 'فعال' : 'غیرفعال'}
                           </Badge>
                           {u.requiresPasswordReset && (

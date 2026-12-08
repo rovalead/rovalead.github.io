@@ -183,7 +183,7 @@ export const FinanceUsersAdminPage: React.FC = () => {
                       </span>
                     </td>
                     <td className="py-3 px-3.5 text-right">
-                      <Badge variant={u.status === 'active' ? 'default' : 'destructive'} className="text-xs">
+                      <Badge variant={u.status === 'active' ? 'success' : 'destructive'} className="text-xs">
                         {u.status === 'active' ? 'فعال' : 'غیرفعال'}
                       </Badge>
                       {u.requiresPasswordReset && (

@@ -326,7 +326,7 @@ export const ExhibitionStaffPage: React.FC = () => {
                         {u.name} {u.family}
                       </td>
                       <td className="py-3 px-3.5 whitespace-nowrap text-right">
-                        <span className="dir-ltr inline-block tabular-nums font-mono text-xs">
+                        <span className="dir-ltr inline-block tabular-nums text-sm">
                           {formatPhoneNumber(u.phone)}
                         </span>
                       </td>
@@ -343,7 +343,7 @@ export const ExhibitionStaffPage: React.FC = () => {
 
                       <td className="py-3 px-3.5 text-right">
                         <div className="space-y-0.5">
-                          <Badge variant={u.status === 'active' ? 'default' : 'destructive'} className="text-xs">
+                          <Badge variant={u.status === 'active' ? 'success' : 'destructive'} className="text-xs">
                             {u.status === 'active' ? 'فعال' : 'غیرفعال'}
                           </Badge>
                           {u.requiresPasswordReset && (

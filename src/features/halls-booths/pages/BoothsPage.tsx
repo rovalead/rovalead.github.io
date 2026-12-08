@@ -607,9 +607,6 @@ export const BoothsPage: React.FC = () => {
                 <Upload className="h-8 w-8 text-muted-foreground mx-auto" />
                 <div>
                   <span className="font-semibold block">شبیه‌سازی آپلود فایل اکسل غرفه‌ها</span>
-                  <span className="text-xs text-muted-foreground block">
-                    (شامل ۵ ردیف نمونه: ۳ ردیف سالم و ۲ ردیف معیوب جهت تست گزارش خطا)
-                  </span>
                 </div>
                 <Button size="sm" variant="outline" onClick={handleSimulateExcelUpload} isLoading={isUploading} className="gap-2 font-medium">
                   پردازش و واردسازی نمونه فایل اکسل

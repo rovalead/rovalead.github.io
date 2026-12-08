@@ -206,7 +206,7 @@ export async function captureLead(
         lead: { ...existingLead, scanHistory: sameSpaceScans },
         isDuplicate,
         message: isDuplicate
-          ? `این شرکت‌کننده قبلاً توسط «${sameSpaceScans[0].repName}» ثبت شده است و تکراری علامت خورد.`
+          ? `این شرکت‌کننده قبلاً توسط «${sameSpaceScans[0].repName}» ثبت شده است.`
           : 'لید با موفقیت ثبت شد.',
       };
     }

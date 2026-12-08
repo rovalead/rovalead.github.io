@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { PageHeader } from '@/components/PageHeader';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -12,6 +13,7 @@ import { Building2, Lock, Save } from 'lucide-react';
 export const ExhibitorProfilePage: React.FC = () => {
   const session = getSession();
   const { toast } = useToast();
+  const navigate = useNavigate();
   const user = session?.user;
 
   const [companyName, setCompanyName] = useState(user?.companyName || '');
@@ -52,6 +54,7 @@ export const ExhibitorProfilePage: React.FC = () => {
         description: 'مشخصات غرفه و شرکت شما با موفقیت ثبت گردید.',
         variant: 'success',
       });
+      if (isFirstTime) navigate('/exhibitor/dashboard');
     } catch (err: unknown) {
       toast({
         title: 'خطا در ذخیره اطلاعات',

@@ -225,21 +225,6 @@ export const ExhibitorDashboardPage: React.FC = () => {
         }
       />
 
-      {planStatus.isInTrial && !planStatus.hasProPackage && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/70 dark:bg-emerald-950/25 px-4 py-3 text-xs">
-          <span className="font-medium text-emerald-900 dark:text-emerald-200">
-            دوره آزمایشی ۳ روزه فعال است — {toPersianDigits(planStatus.trialDaysRemaining)} روز دسترسی کامل به گزارشات و برچسب‌گذاری باقی مانده است.
-          </span>
-          {session?.activeRole !== 'rep' && (
-            <Link to="/quota/packages" className="shrink-0">
-              <Button size="sm" variant="outline" className="h-7 text-xs border-emerald-300 dark:border-emerald-700">
-                ارتقا به بسته پرو
-              </Button>
-            </Link>
-          )}
-        </div>
-      )}
-
       {/* Filter by Space / Booth (FR-008: NO date filter) */}
       <div className="rounded-xl border border-border/80 bg-card p-3 sm:px-4 shadow-card flex items-center justify-start">
         <div className="flex items-center gap-3">

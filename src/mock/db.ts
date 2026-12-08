@@ -120,6 +120,45 @@ export interface MockDatabase {
 
 const STORAGE_KEY = 'rowalead_mock_db_v2';
 
+/** لید نمونه برای غرفه ۱۱۷ و فضای کاری اصفهان (exh-2) */
+function createSeedExh2SpaceLeads(users: User[]): Lead[] {
+  const badges: BadgeType[] = ['hot', 'warm', 'cold'];
+  const statuses: FollowupStatus[] = ['none', 'followed_up', 'in_dialogue', 'meeting', 'lost', 'cancelled'];
+  const spaces = [
+    { key: 'booth17', count: 18, place: { boothId: 'booth-17', eventId: 'event-tehran-elecomp' }, title: 'نمایشگاه الکامپ تهران' },
+    { key: 'ws3', count: 12, place: { workspaceId: 'ws-3' }, title: 'انبار و دفتر اصفهان' },
+  ];
+  const rep = users.find((u) => u.id === 'rep-4');
+
+  return spaces.flatMap((space) =>
+    Array.from({ length: space.count }, (_, i) => {
+      const part = users.find((u) => u.id === `part-${i + 1}`) || users[5];
+      const date = new Date(Date.now() - (i + 1) * 5 * 3600 * 1000).toISOString();
+      const repName = rep?.name || 'سحر';
+      return {
+        id: `lead-${space.key}-${i + 1}`,
+        participantUserId: part.id,
+        ownerExhibitorId: 'exh-2',
+        collectedByUserId: rep?.id || 'rep-4',
+        collectedByName: repName,
+        ...space.place,
+        leadName: `${part.name} ${part.family || ''}`.trim(),
+        leadPhone: part.phone,
+        provinceId: part.provinceId,
+        badge: badges[i % 3],
+        badgeUpdatedAt: date,
+        followupStatus: statuses[i % statuses.length],
+        followupStatusUpdatedAt: date,
+        notes: 'درخواست کاتالوگ و تماس بعدی',
+        createdAt: date,
+        scanHistory: [{ date, eventOrWorkspaceTitle: space.title, repName }],
+        isDuplicate: false,
+        isLocked: false,
+      };
+    })
+  );
+}
+
 function createSeedExh1Purchase(): PackagePurchase {
   return {
     id: 'pur-exh-1',
@@ -852,6 +891,8 @@ function createInitialSeed(): MockDatabase {
     });
   }
 
+  leads.push(...createSeedExh2SpaceLeads(users));
+
   // Purchases
   const purchases: PackagePurchase[] = [
     createSeedExh1Purchase(),
@@ -1293,6 +1334,11 @@ export function getDb(): MockDatabase {
       // حساب نمونه exh-1 پرو است (دیتابیس‌های کش‌شده)
       if (parsed.purchases && !parsed.purchases.some((p) => p.id === 'pur-exh-1')) {
         parsed.purchases.push(createSeedExh1Purchase());
+        changed = true;
+      }
+      // لید نمونه غرفه ۱۱۷ و فضای کاری اصفهان (دیتابیس‌های کش‌شده)
+      if (parsed.leads && !parsed.leads.some((l) => l.id === 'lead-ws3-1')) {
+        parsed.leads.push(...createSeedExh2SpaceLeads(parsed.users));
         changed = true;
       }
       // اطمینان از فعال‌بودن دوره آزمایشی ۳ روزه برای غرفه‌دار نمونه تست (exh-4) در دیتابیس‌های کش‌شده

@@ -177,6 +177,34 @@ function assignSeedExh2Collectors(leads: Lead[]): boolean {
   return changed;
 }
 
+const SEED_NOTES = [
+  'درخواست پیش‌فاکتور برای قطعات ریخته‌گری',
+  'قیمت عمده و شرایط پرداخت را پرسید',
+  'کاتالوگ محصولات برایش ارسال شود',
+  'هفته بعد برای بازدید کارخانه تماس بگیریم',
+  'به دنبال نمایندگی فروش در استان خودش است',
+  'بودجه خرید را تا پایان فصل تأمین می‌کند',
+  'نمونه محصول خواسته است',
+  'مدیر خرید شرکت است؛ تصمیم‌گیرنده اصلی',
+  'در حال مقایسه با دو تأمین‌کننده دیگر',
+  'جلسه حضوری در دفتر تهران هماهنگ شود',
+  'سؤال فنی درباره گارانتی و خدمات پس از فروش داشت',
+  'فعلاً نیاز ندارد؛ سه ماه دیگر پیگیری شود',
+  'تخفیف خرید اول را مطرح کرد',
+];
+
+/** یادداشت‌های تکراری لیدهای نمونه متنوع می‌شوند (یادداشت‌های ویرایش‌شده دست نمی‌خورند) */
+function diversifySeedNotes(leads: Lead[]): boolean {
+  const defaults = /^(درخواست پیش‌فاکتور رسمی برای قطعات ریخته‌گری|درخواست کاتالوگ و تماس بعدی|یادداشت لید شماره \d+|علاقه‌مند به مشاوره پیاده‌سازی هوش مصنوعی|قرار جلسه دوشنبه ساعت ۱۰ صبح در محل غرفه)$/;
+  let changed = false;
+  leads.forEach((l, i) => {
+    if (!defaults.test(l.notes)) return;
+    l.notes = SEED_NOTES[(i * 5) % SEED_NOTES.length];
+    changed = true;
+  });
+  return changed;
+}
+
 function createSeedExh1Purchase(): PackagePurchase {
   return {
     id: 'pur-exh-1',
@@ -911,6 +939,7 @@ function createInitialSeed(): MockDatabase {
 
   leads.push(...createSeedExh2SpaceLeads(users));
   assignSeedExh2Collectors(leads);
+  diversifySeedNotes(leads);
 
   // Purchases
   const purchases: PackagePurchase[] = [
@@ -1361,6 +1390,7 @@ export function getDb(): MockDatabase {
         changed = true;
       }
       if (parsed.leads && assignSeedExh2Collectors(parsed.leads)) changed = true;
+      if (parsed.leads && diversifySeedNotes(parsed.leads)) changed = true;
       // اطمینان از فعال‌بودن دوره آزمایشی ۳ روزه برای غرفه‌دار نمونه تست (exh-4) در دیتابیس‌های کش‌شده
       const trialExhibitor = parsed.users?.find((u) => u.id === 'exh-4');
       if (trialExhibitor) {

@@ -91,7 +91,7 @@ export const LeadsListPage: React.FC = () => {
     in_dialogue: { label: 'در روند گفتگو' },
     meeting: { label: 'قرار ملاقات' },
     lost: { label: 'از دست رفته' },
-    cancelled: { label: 'انصراف از پیگیری' },
+    cancelled: { label: 'انصراف' },
   };
 
   const handleInlineStatusChange = async (lead: Lead, newStatus: FollowupStatus) => {
@@ -376,7 +376,7 @@ export const LeadsListPage: React.FC = () => {
                       <SelectItem value="in_dialogue">در روند گفتگو</SelectItem>
                       <SelectItem value="meeting">قرار ملاقات</SelectItem>
                       <SelectItem value="lost">از دست رفته</SelectItem>
-                      <SelectItem value="cancelled">انصراف از پیگیری</SelectItem>
+                      <SelectItem value="cancelled">انصراف</SelectItem>
                     </SelectContent>
                   </Select>
                 </>
@@ -532,7 +532,7 @@ export const LeadsListPage: React.FC = () => {
                                   <SelectItem value="cancelled">
                                     <span className="flex items-center gap-1.5">
                                       <span className="h-2 w-2 rounded-full bg-amber-500 shrink-0" />
-                                      <span>انصراف از پیگیری</span>
+                                      <span>انصراف</span>
                                     </span>
                                   </SelectItem>
                                 </SelectContent>
@@ -657,7 +657,7 @@ export const LeadsListPage: React.FC = () => {
                     <SelectItem value="in_dialogue">در روند گفتگو</SelectItem>
                     <SelectItem value="meeting">قرار ملاقات</SelectItem>
                     <SelectItem value="lost">از دست رفته</SelectItem>
-                    <SelectItem value="cancelled">انصراف از پیگیری</SelectItem>
+                    <SelectItem value="cancelled">انصراف</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

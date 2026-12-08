@@ -392,7 +392,7 @@ export async function exportLeadsToExcel(ownerId: string): Promise<string> {
       in_dialogue: 'در روند گفتگو',
       meeting: 'قرار ملاقات',
       lost: 'از دست رفته',
-      cancelled: 'انصراف از پیگیری',
+      cancelled: 'انصراف',
     };
 
     const rows = leads.map((l) => [

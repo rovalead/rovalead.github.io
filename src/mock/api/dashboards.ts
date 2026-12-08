@@ -165,7 +165,7 @@ export async function getExhibitorDashboard(params: {
       { status: 'in_dialogue' as FollowupStatus, label: 'در روند گفتگو', count: leads.filter((l) => l.followupStatus === 'in_dialogue').length },
       { status: 'meeting' as FollowupStatus, label: 'قرار ملاقات', count: meetingCount },
       { status: 'lost' as FollowupStatus, label: 'از دست رفته', count: leads.filter((l) => l.followupStatus === 'lost').length },
-      { status: 'cancelled' as FollowupStatus, label: 'انصراف از پیگیری', count: leads.filter((l) => l.followupStatus === 'cancelled').length },
+      { status: 'cancelled' as FollowupStatus, label: 'انصراف', count: leads.filter((l) => l.followupStatus === 'cancelled').length },
     ];
 
     // Pending Followup Leads (status === 'none')

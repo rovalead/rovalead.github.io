@@ -17,7 +17,7 @@ import { useToast } from '@/components/ui/use-toast';
 import { Link } from 'react-router-dom';
 import { QrCode, Smartphone, AlertCircle, CheckCircle2, History, Camera, UserPlus, RotateCcw, Lock } from 'lucide-react';
 import { getExhibitorPlanStatus } from '@/mock/api/packages';
-import { toPersianDigits, formatJalaliDate } from '@/lib/formatters';
+import { toPersianDigits } from '@/lib/formatters';
 
 export const CaptureLeadPage: React.FC = () => {
   const session = getSession();
@@ -39,10 +39,7 @@ export const CaptureLeadPage: React.FC = () => {
 
   const [spaces, setSpaces] = useState<UnifiedExhibitorSpace[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [duplicateHistory, setDuplicateHistory] = useState<{
-    message: string;
-    scanHistory: { date: string; eventOrWorkspaceTitle: string; repName: string }[];
-  } | null>(null);
+  const [duplicateMessage, setDuplicateMessage] = useState<string | null>(null);
 
   useEffect(() => {
     listUnifiedExhibitorSpaces(exhibitorId, session?.user.phone || '')
@@ -60,7 +57,7 @@ export const CaptureLeadPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setDuplicateHistory(null);
+    setDuplicateMessage(null);
 
     if (planStatus.canAccessReportsAndBadges && !badge) {
       toast({
@@ -123,10 +120,7 @@ export const CaptureLeadPage: React.FC = () => {
       const res = await captureLead(exhibitorId, payload);
 
       if (res.isDuplicate) {
-        setDuplicateHistory({
-          message: res.message,
-          scanHistory: res.lead.scanHistory,
-        });
+        setDuplicateMessage(res.message);
         toast({
           title: 'شرکت‌کننده تکراری است',
           description: res.message,
@@ -200,26 +194,13 @@ export const CaptureLeadPage: React.FC = () => {
         description="ثبت مشخصات بازدیدکنندگان غرفه از طریق QR کارت، QR سایت یا شماره موبایل."
       />
 
-      {duplicateHistory && (
+      {duplicateMessage && (
         <div
-          role="region"
-          aria-label="تاریخچه اسکن تکراری"
-          className="p-4 bg-muted/40 border border-chart-4/40 rounded-card space-y-2 text-xs"
+          role="status"
+          className="flex items-center gap-2 p-4 bg-muted/40 border border-chart-4/40 rounded-card text-xs font-semibold text-warning"
         >
-          <div className="flex items-center gap-2 font-semibold text-warning">
-            <History className="h-4 w-4" />
-            <span>{duplicateHistory.message}</span>
-          </div>
-          <div className="pt-2 border-t border-border/60">
-            <span className="text-muted-foreground block mb-1">سوابق اسکن قبلی این شخص:</span>
-            <ul className="space-y-1 list-disc list-inside text-muted-foreground">
-              {duplicateHistory.scanHistory.map((h, i) => (
-                <li key={i}>
-                  در تاریخ {formatJalaliDate(h.date, { includeTime: true })} توسط «{h.repName}» در «{h.eventOrWorkspaceTitle}»
-                </li>
-              ))}
-            </ul>
-          </div>
+          <History className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{duplicateMessage}</span>
         </div>
       )}
 

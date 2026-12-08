@@ -14,7 +14,7 @@ const badgeVariants = cva(
         hot: 'border-red-700/40 bg-red-100/50 text-red-900 dark:border-red-800/80 dark:bg-red-950/50 dark:text-red-300',
         warm: 'border-amber-300/90 bg-amber-50/60 text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-300',
         success: 'border-emerald-300/90 bg-emerald-50/60 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-300',
-        cold: 'border-slate-300 bg-slate-100/70 text-slate-700 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300',
+        cold: 'border-sky-300/90 bg-sky-50/70 text-sky-800 dark:border-sky-800/60 dark:bg-sky-950/30 dark:text-sky-300',
       },
     },
     defaultVariants: {

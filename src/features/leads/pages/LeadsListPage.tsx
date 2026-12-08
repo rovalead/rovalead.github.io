@@ -499,42 +499,12 @@ export const LeadsListPage: React.FC = () => {
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  <SelectItem value="none">
-                                    <span className="flex items-center gap-1.5">
-                                      <span className="h-2 w-2 rounded-full bg-slate-400 shrink-0" />
-                                      <span>بدون پیگیری</span>
-                                    </span>
-                                  </SelectItem>
-                                  <SelectItem value="followed_up">
-                                    <span className="flex items-center gap-1.5">
-                                      <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
-                                      <span>پیگیری‌شده</span>
-                                    </span>
-                                  </SelectItem>
-                                  <SelectItem value="in_dialogue">
-                                    <span className="flex items-center gap-1.5">
-                                      <span className="h-2 w-2 rounded-full bg-blue-500 shrink-0" />
-                                      <span>در روند گفتگو</span>
-                                    </span>
-                                  </SelectItem>
-                                  <SelectItem value="meeting">
-                                    <span className="flex items-center gap-1.5">
-                                      <span className="h-2 w-2 rounded-full bg-purple-500 shrink-0" />
-                                      <span>قرار ملاقات</span>
-                                    </span>
-                                  </SelectItem>
-                                  <SelectItem value="lost">
-                                    <span className="flex items-center gap-1.5">
-                                      <span className="h-2 w-2 rounded-full bg-red-700 shrink-0" />
-                                      <span>از دست رفته</span>
-                                    </span>
-                                  </SelectItem>
-                                  <SelectItem value="cancelled">
-                                    <span className="flex items-center gap-1.5">
-                                      <span className="h-2 w-2 rounded-full bg-amber-500 shrink-0" />
-                                      <span>انصراف</span>
-                                    </span>
-                                  </SelectItem>
+                                  <SelectItem value="none">بدون پیگیری</SelectItem>
+                                  <SelectItem value="followed_up">پیگیری‌شده</SelectItem>
+                                  <SelectItem value="in_dialogue">در روند گفتگو</SelectItem>
+                                  <SelectItem value="meeting">قرار ملاقات</SelectItem>
+                                  <SelectItem value="lost">از دست رفته</SelectItem>
+                                  <SelectItem value="cancelled">انصراف</SelectItem>
                                 </SelectContent>
                               </Select>
                             )}
